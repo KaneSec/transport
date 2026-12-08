@@ -1,6 +1,6 @@
-import { mountRailMap } from '../../../../src/js/rail-map.js'
-import stationUrl from '../../../../data_processing/data/sydney/train_stations.csv?url'
-import routeUrl from '../../../../data_processing/data/sydney/train_routes.geojson?url'
+import { mountRailMap } from '../../../../js/rail-map.js'
+import stationUrl from '../../../../../data_processing/data/sydney/train_stations.csv?url'
+import routeUrl from '../../../../../data_processing/data/sydney/train_routes.geojson?url'
 
 mountRailMap({
   stationUrl,

@@ -37,9 +37,9 @@ Reload the dev page or rebuild the production site to see refreshed data.
 
 ## Add a city
 
-The home page lists city maps. To add a city, create a folder under `cities/` with its
-map page and preview screenshot. Add a card linking to that folder in the root
-`index.html`, and register the new page under the build inputs in
+The home page lists city maps. To add a city, create a folder under `src/cities/` with its
+map page and preview screenshot. Add a card linking to that folder in
+`src/index.html`, and register the new page under the build inputs in
 `vite.config.js`. Use relative links so the pages work under a repository URL.
 
 The Melbourne basemap uses OpenStreetMap’s Shortbread forest and park polygons
