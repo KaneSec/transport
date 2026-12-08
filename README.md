@@ -24,6 +24,34 @@ Set the repository’s Pages publishing source to **GitHub Actions**. The
 site, and publishes `dist/` on pushes to `main`. You can also run the workflow
 manually from the Actions tab.
 
+### Publish timetable overlays
+
+Run the timetable export cell in both notebooks, then package the generated
+browser files and upload them as a versioned GitHub release asset. From the
+repository root, using an authenticated GitHub CLI:
+
+```sh
+timetable_tag="pages-timetables-$(date -u +%Y%m%d-%H%M%S)"
+timetable_folder="$(mktemp -d)"
+python3 scripts/pages_timetables.py src/public/timetable \
+  --archive "$timetable_folder/pages-timetables.tar.gz"
+gh release create "$timetable_tag" "$timetable_folder/pages-timetables.tar.gz" \
+  --title "Pages timetable exports" --notes "Browser timetable estimates derived from Transport Victoria and Transport for NSW GTFS schedules." \
+  --prerelease --latest=false
+gh variable set PAGES_TIMETABLE_RELEASE --body "$timetable_tag"
+gh workflow run deploy-pages.yml --ref main
+```
+
+Future builds reuse the release named by `PAGES_TIMETABLE_RELEASE` until you
+publish a new export and update the variable. The workflow checks both
+manifests and every referenced file before publishing. The archive contains
+generated browser data. Keep the original GTFS ZIPs local.
+
+The estimates use adapted GTFS schedule data from
+[Transport Victoria](https://opendata.transport.vic.gov.au/dataset/gtfs-schedule)
+and [Transport for NSW](https://opendata.transport.nsw.gov.au/data/dataset/timetables-complete-gtfs)
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ## Refresh station data
 
 Place the GTFS archive at `data_processing/data/melbourne/gtfs.zip`. Open

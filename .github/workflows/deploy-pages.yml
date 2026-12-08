@@ -23,6 +23,17 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Include published timetable exports
+        if: vars.PAGES_TIMETABLE_RELEASE != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TIMETABLE_RELEASE: ${{ vars.PAGES_TIMETABLE_RELEASE }}
+        run: |
+          gh release download --repo "$GITHUB_REPOSITORY" --pattern pages-timetables.tar.gz \
+            --dir "$RUNNER_TEMP" -- "$TIMETABLE_RELEASE"
+          mkdir -p dist/timetable
+          tar -xzf "$RUNNER_TEMP/pages-timetables.tar.gz" -C dist/timetable
+          python3 scripts/pages_timetables.py dist/timetable
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: dist
