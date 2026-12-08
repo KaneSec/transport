@@ -1,0 +1,45 @@
+# Victoria by Rail
+
+The station map uses D3, Leaflet, and MapLibre with OpenStreetMap vector tiles. Station data comes from the
+[Transport Victoria GTFS Schedule](https://opendata.transport.vic.gov.au/dataset/gtfs-schedule).
+
+## Run locally
+
+Use Node.js 24. In the VS Code terminal at the repo root, run:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. The rail basemap requires WebGL and internet access. Set
+`VITE_OSM_VECTOR_TILEJSON` before starting Vite or building to use a different
+Shortbread-compatible vector tile source.
+To check the production build locally, run `npm run build` and `npm run preview`.
+
+## Refresh station data
+
+Place the GTFS archive at `data_processing/data/melbourne/gtfs.zip`. Open
+`data_processing/main.ipynb` in VS Code, select a Python 3 kernel, and choose
+**Run All**. The notebook regenerates `train_stations.csv` and `train_routes.geojson` beside the ZIP.
+Use the **Select a train line** dropdown or select a route in a station’s
+details to highlight it on the map.
+Reload the dev page or rebuild the production site to see refreshed data.
+
+## Add a city
+
+The home page lists city maps. To add a city, create a folder under `cities/` with its
+map page and preview screenshot. Add a card linking to that folder in the root
+`index.html`, and register the new page under the build inputs in
+`vite.config.js`. Use relative links so the pages work under a repository URL.
+
+The Melbourne basemap uses OpenStreetMap’s Shortbread forest and park polygons
+for greenspace.
+
+## Refresh Sydney station and route data
+
+Place `full_greater_sydney_gtfs_static_0.zip` in
+`data_processing/data/sydney/`. Open `data_processing/sydney.ipynb` in VS Code
+and run all cells with Python 3. The notebook exports the station CSV and route
+GeoJSON for Sydney Trains, Sydney Metro and Intercity services. Sydney station
+data comes from [Transport for NSW](https://opendata.transport.nsw.gov.au/developers/documentation).

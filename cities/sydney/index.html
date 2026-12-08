@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sydney by Rail</title>
+  </head>
+  <body>
+    <main class="app">
+      <aside class="panel" aria-label="Station explorer">
+        <header>
+          <nav aria-label="Main navigation"><a class="back-link" href="../../">← Cities</a></nav>
+          <h1>Sydney by Rail</h1>
+          <p>Sydney Trains, Metro and Intercity stations</p>
+        </header>
+        <label for="search">Find a station</label>
+        <input id="search" type="search" placeholder="e.g. Chatswood" disabled>
+        <fieldset id="networks" disabled>
+          <legend>Network</legend>
+          <label><input type="radio" name="network" value="All" checked>All</label>
+          <label><input type="radio" name="network" value="Sydney Trains">Sydney Trains</label>
+          <label><input type="radio" name="network" value="Sydney Metro">Sydney Metro</label>
+          <label><input type="radio" name="network" value="Intercity">Intercity</label>
+        </fieldset>
+        <p id="status" role="status">Loading stations…</p>
+        <section id="line-picker">
+          <label for="train-line">Select a train line</label>
+          <select id="train-line" disabled>
+            <option value="">No line highlighted</option>
+          </select>
+          <p class="route-status" role="status"></p>
+        </section>
+        <ul id="results" aria-label="Station search results"></ul>
+        <section id="details" aria-live="polite" hidden></section>
+        <footer>Station data from <a href="https://opendata.transport.nsw.gov.au/developers/documentation">Transport for NSW</a></footer>
+      </aside>
+      <section class="map-area" aria-label="Sydney train station map">
+        <div id="map"></div>
+        <ul class="legend" aria-label="Map legend">
+          <li><span class="dot sydney-trains"></span>Sydney Trains</li>
+          <li><span class="dot sydney-metro"></span>Sydney Metro</li>
+          <li><span class="dot intercity"></span>Intercity</li>
+          <li><span class="dot shared"></span>Multiple networks</li>
+        </ul>
+      </section>
+    </main>
+    <script type="module" src="./src/js/main.js"></script>
+  </body>
+</html>

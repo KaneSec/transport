@@ -1,0 +1,153 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #182b2a;
+  background: #f7faf8;
+  --metro: #006966;
+  --regional: #944525;
+  --shared: #633aa0;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--metro); }
+.app { display: grid; grid-template-columns: 19rem minmax(0, 1fr); min-height: 100dvh; }
+.panel { display: flex; flex-direction: column; min-width: 0; padding: 1.5rem; }
+h1 { margin: 0; font-size: 1.8rem; letter-spacing: -.045em; }
+header p { margin: .3rem 0 1.6rem; color: #48605c; }
+#search, #train-line {
+  display: block;
+  width: 100%;
+  margin: .35rem 0 1.15rem;
+  padding: .65rem;
+  border: 1px solid #9cadab;
+  border-radius: .35rem;
+  font: inherit;
+}
+fieldset { display: flex; flex-wrap: wrap; gap: .55rem; border: 0; padding: 0; margin: 0; }
+legend { margin-bottom: .4rem; }
+fieldset label { white-space: nowrap; }
+#train-line {
+  min-width: 0;
+  max-width: 100%;
+  margin-bottom: 0;
+  background: white;
+  color: inherit;
+  text-overflow: ellipsis;
+}
+@supports (appearance: base-select) and selector(::picker(select)) {
+  #train-line,
+  #train-line::picker(select) { appearance: base-select; }
+  #train-line { display: flex; }
+  #train-line::picker(select) {
+    inline-size: anchor-size(width);
+    max-inline-size: anchor-size(width);
+  }
+  #train-line optgroup { margin-block-start: .35rem; }
+  #train-line option {
+    padding-block: .55rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+#status, footer { color: #48605c; font-size: .875rem; }
+#results { list-style: none; padding: 0; max-height: 12rem; overflow: auto; }
+#results button {
+  width: 100%;
+  background: white;
+  color: inherit;
+  border: 1px solid #ccd8d3;
+  text-align: left;
+  padding: .55rem;
+  font: inherit;
+  cursor: pointer;
+}
+#results button:hover, #results button:focus-visible { background: #e4f0eb; }
+#details { border-top: 1px solid #ccd8d3; padding-top: .8rem; }
+h2, h3 { margin: 0 0 .4rem; }
+h2 { font-size: 1.2rem; }
+h3 { font-size: .95rem; }
+#details ul { margin: 0 0 .8rem; padding-left: 1.2rem; }
+footer { margin-top: auto; padding-top: 1.25rem; }
+.map-area { position: sticky; top: 0; height: 100dvh; isolation: isolate; }
+#map { height: 100%; background: #f7f7f2; }
+.station-overlay { position: absolute; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+.station { pointer-events: auto; cursor: pointer; stroke: white; stroke-width: 1.5; }
+.station:hover, .station.selected { stroke: #142720; stroke-width: 3; }
+.metro { fill: var(--metro); background: var(--metro); }
+.regional { fill: var(--regional); background: var(--regional); }
+.shared { fill: var(--shared); background: var(--shared); }
+.station { background: none; }
+.legend {
+  position: absolute;
+  top: .5rem;
+  right: .5rem;
+  z-index: 500;
+  margin: 0;
+  padding: .55rem .75rem;
+  list-style: none;
+  background: #fff;
+  border-radius: .35rem;
+  box-shadow: 0 1px 6px #182b2a33;
+  font-size: .8rem;
+  pointer-events: none;
+}
+.dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; margin-right: .35rem; }
+@media (max-width: 650px) {
+  .app { display: flex; flex-direction: column; }
+  .panel { padding: 1rem; }
+  .map-area { order: -1; position: relative; height: 52dvh; min-height: 16rem; }
+}
+.back-link { display: inline-block; margin-bottom: 1rem; }
+
+.station-label {
+  font: 600 11px system-ui, sans-serif;
+  fill: #182b2a;
+  stroke: #fff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  pointer-events: none;
+}
+.station-label.selected { fill: #00655d; }
+
+#details .route-options { list-style: none; padding: 0; }
+.route-option, .clear-route, .clear-station {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #ccd8d3;
+  border-radius: .35rem;
+  padding: .35rem .55rem;
+  cursor: pointer;
+}
+.route-option { text-align: left; width: 100%; margin: .15rem 0; }
+.route-option:hover, .clear-route:hover, .clear-station:hover { background: #e4f0eb; }
+.clear-station { margin-bottom: .75rem; }
+.route-option[aria-pressed="true"] { border-color: #b34c08; background: #fff0df; }
+.route-status { margin: .5rem 0; font-size: .875rem; overflow-wrap: anywhere; }
+.route-status:empty { display: none; }
+
+.street-label, .address-label, .landmark-label {
+  font: 400 10px system-ui, sans-serif;
+  fill: #5e645f;
+  stroke: #f7f7f2;
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  pointer-events: none;
+}
+
+.address-label {
+  font-size: 9px;
+  fill: #696b66;
+}
+
+.landmark-label { fill: #655c68; }
+.greenspace-label { fill: #496851; }
+
+.sydney-trains { fill: #a44c12; }
+.sydney-metro { fill: #006966; }
+.intercity { fill: #315c91; }
+.dot.sydney-trains { background: #a44c12; }
+.dot.sydney-metro { background: #006966; }
+.dot.intercity { background: #315c91; }

@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local Transport Victoria GTFS archive
+/data_processing/data/melbourne/gtfs.zip
+
+# Node.js map
+/node_modules/
+/dist/
+
+# Local Transport for NSW GTFS archive
+/data_processing/data/sydney/*.zip
