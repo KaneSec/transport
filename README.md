@@ -17,6 +17,13 @@ Open the local URL printed by Vite. The rail basemap requires WebGL and internet
 Shortbread-compatible vector tile source.
 To check the production build locally, run `npm run build` and `npm run preview`.
 
+## Publish on GitHub Pages
+
+Set the repository’s Pages publishing source to **GitHub Actions**. The
+**Deploy rail maps to GitHub Pages** workflow installs dependencies, builds the
+site, and publishes `dist/` on pushes to `main`. You can also run the workflow
+manually from the Actions tab.
+
 ## Refresh station data
 
 Place the GTFS archive at `data_processing/data/melbourne/gtfs.zip`. Open
