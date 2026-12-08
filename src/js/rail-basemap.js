@@ -7,15 +7,24 @@ const source = 'openstreetmap'
 const tileUrl = import.meta.env.VITE_OSM_VECTOR_TILEJSON ||
   'https://vector.openstreetmap.org/shortbread_v1/tilejson.json'
 const attribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+const railwayTileZoom = 8
+const railwayPaint = { 'line-color': '#51605c', 'line-opacity': 0.6 }
 
-export function addRailBasemap(map) {
+export function addRailBasemap(map, routeUrl) {
   setWorkerUrl(workerUrl)
   const layer = maplibreGL({
     interactive: false,
     attributionControl: { customAttribution: attribution },
     style: {
       version: 8,
-      sources: { [source]: { type: 'vector', url: tileUrl } },
+      sources: {
+        [source]: { type: 'vector', url: tileUrl },
+        'passenger-routes': {
+          type: 'geojson',
+          data: new URL(routeUrl, document.baseURI).href,
+          tolerance: 1,
+        },
+      },
       layers: [
         {
           id: 'land',
@@ -88,7 +97,7 @@ export function addRailBasemap(map) {
           layout: { 'line-cap': 'round', 'line-join': 'round' },
           paint: {
             'line-color': '#d0ccc4',
-            'line-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0.4, 18, 0.65],
+            'line-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0.256, 18, 0.416],
             'line-width': ['interpolate', ['linear'], ['zoom'], 14, 0.7, 18, 2],
           },
         },
@@ -100,19 +109,31 @@ export function addRailBasemap(map) {
           filter: ['in', ['get', 'kind'], ['literal', ['motorway', 'trunk', 'primary']]],
           paint: {
             'line-color': '#c5c8c7',
-            'line-opacity': 0.65,
+            'line-opacity': 0.416,
             'line-width': ['interpolate', ['linear'], ['zoom'], 5, 0.65, 16, 2],
+          },
+        },
+        {
+          id: 'passenger-rail-overview',
+          type: 'line',
+          source: 'passenger-routes',
+          maxzoom: railwayTileZoom,
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: {
+            ...railwayPaint,
+            'line-width': ['interpolate', ['linear'], ['zoom'], 4, 0.65, railwayTileZoom, 1.15],
           },
         },
         {
           id: 'railways',
           type: 'line',
           source,
+          minzoom: railwayTileZoom,
           'source-layer': 'streets',
           filter: ['in', ['get', 'kind'], ['literal', ['rail', 'narrow_gauge', 'subway']]],
           paint: {
-            'line-color': '#51605c',
-            'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1.15, 16, 2.5],
+            ...railwayPaint,
+            'line-width': ['interpolate', ['linear'], ['zoom'], railwayTileZoom, 1.15, 16, 2.5],
           },
         },
       ],

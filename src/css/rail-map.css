@@ -68,16 +68,178 @@ h2 { font-size: 1.2rem; }
 h3 { font-size: .95rem; }
 #details ul { margin: 0 0 .8rem; padding-left: 1.2rem; }
 footer { margin-top: auto; padding-top: 1.25rem; }
+#scheduled-trains {
+  --schedule-caption-height: .875rem;
+  --schedule-control-height: 1.5rem;
+  --schedule-note-height: 1.925rem;
+  --schedule-tick-height: .3rem;
+  --schedule-gap: .6rem;
+  display: flex;
+  align-items: center;
+  gap: var(--schedule-gap);
+  block-size: 5.25rem;
+  min-width: 0;
+  padding: .3rem .75rem;
+  border-top: 1px solid #ccd8d3;
+  background: #f7faf8;
+  font-size: .8rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+.schedule-toolbar, #replay-controls {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--schedule-gap);
+}
+.schedule-column {
+  display: grid;
+  grid-template-rows: var(--schedule-caption-height) var(--schedule-control-height) var(--schedule-note-height);
+  align-items: center;
+}
+.schedule-caption {
+  grid-row: 1;
+  align-self: center;
+  font: 600 .72rem/1.2 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.schedule-toggle, #schedule-mode, .replay-field input, #replay-play, #replay-speed, #replay-timeline {
+  grid-row: 2;
+}
+.schedule-toolbar { flex: none; }
+.schedule-switch { inline-size: 10.25rem; }
+.schedule-toggle { display: flex; align-items: center; gap: .3rem; font-weight: 600; white-space: nowrap; }
+.schedule-toggle input { margin: 0; }
+.schedule-toolbar fieldset { align-items: center; flex-wrap: nowrap; gap: .3rem; }
+.schedule-toolbar fieldset label { display: inline-flex; align-items: center; gap: .15rem; }
+.schedule-toolbar fieldset input { margin: 0; }
+#scheduled-trains legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.schedule-legend, .schedule-status, .schedule-count, #schedule-weekday, .replay-ticks, .timetable-bar-count { color: #48605c; }
+.schedule-count, #schedule-weekday { grid-row: 3; align-self: start; padding-block-start: var(--schedule-tick-height); white-space: nowrap; }
+.replay-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .35rem; white-space: nowrap; }
+.replay-heading > * { font: inherit; font-variant-numeric: inherit; }
+#replay-controls { flex: 1 0 auto; min-width: 0; }
+.replay-field input, #replay-play { block-size: var(--schedule-control-height); font: inherit; }
+#replay-date { inline-size: 6.3rem; }
+#replay-time { inline-size: 7.623rem; }
+#replay-play {
+  min-width: 3.6rem;
+  border: 1px solid #9cadab;
+  border-radius: .35rem;
+  padding: .25rem .6rem;
+  background: white;
+  color: inherit;
+  cursor: pointer;
+}
+.replay-speed { flex: 0 0 6rem; }
+.replay-timeline { flex: 1 0 11rem; min-width: 0; }
+#scheduled-trains.has-timetable-bar-chart {
+  block-size: 6.2rem;
+  padding-block-start: 1.25rem;
+}
+.has-timetable-bar-chart .replay-timeline { position: relative; }
+.timetable-bar-chart {
+  position: absolute;
+  inset-inline: 7px;
+  inset-block-end: calc(var(--schedule-control-height) + var(--schedule-note-height) - .125rem);
+}
+.timetable-bar-count {
+  position: absolute;
+  inset-block-start: -5px;
+  inset-inline-end: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.timetable-bars { display: flex; block-size: 1.9rem; border-bottom: 1px solid #ccd8d3; }
+.timetable-bars span {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.timetable-bars span::before {
+  content: '';
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 14%;
+  block-size: var(--bar-height);
+  background: #83aaa1;
+}
+.timetable-bars span.current { background: #e1eee9; }
+.timetable-bars span:is(.current, :hover, :focus-visible)::before { background: var(--metro); }
+.timetable-bars span:focus-visible { outline: 1px solid var(--metro); z-index: 1; }
+.timetable-bars.can-seek span { cursor: pointer; }
+#scheduled-trains input[type="range"] { accent-color: var(--metro); }
+#replay-timeline, #replay-speed { display: block; width: 100%; margin: 0; }
+.replay-ticks { grid-row: 3; align-self: start; position: relative; height: 1.25rem; margin-inline: 7px; }
+.replay-tick {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--tick-position);
+  width: 1px;
+  height: var(--schedule-tick-height);
+  background: currentColor;
+}
+.replay-tick span {
+  position: absolute;
+  inset-block-start: var(--schedule-tick-height);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.replay-tick:first-child span { transform: none; }
+.replay-tick:last-child span { transform: translateX(-100%); }
+.schedule-notes { grid-row: 3; align-self: stretch; padding-block-start: var(--schedule-tick-height); overflow-y: auto; }
+#scheduled-trains p { margin: 0; }
+#scheduled-trains p, .replay-ticks, .timetable-bar-count { font-size: .7rem; line-height: .8rem; }
+#scheduled-trains p:empty { display: none; }
+.scheduled-train-popup h3 { margin: 0 0 .35rem; }
+.scheduled-train-popup p { margin: .25rem 0 0; }
 .map-area { position: sticky; top: 0; height: 100dvh; isolation: isolate; }
+.map-area-with-timetable {
+  display: grid;
+  grid-template-rows: minmax(16rem, 1fr) auto;
+  height: auto;
+  min-height: 100dvh;
+  align-self: start;
+}
+.timetable-map { position: relative; min-height: 0; }
 #map { height: 100%; background: #f7f7f2; }
 .station-overlay { position: absolute; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
-.station { pointer-events: auto; cursor: pointer; stroke: white; stroke-width: 1.5; }
-.station:hover, .station.selected { stroke: #142720; stroke-width: 3; }
-.metro { fill: var(--metro); background: var(--metro); }
-.regional { fill: var(--regional); background: var(--regional); }
-.interstate { fill: #315c91; background: #315c91; }
-.shared { fill: var(--shared); background: var(--shared); }
-.station { background: none; }
+.station {
+  pointer-events: auto;
+  cursor: pointer;
+  fill: #fff;
+  stroke: var(--network-color);
+  stroke-width: 2;
+}
+.station:hover, .station.selected { stroke-width: 3.5; }
+.station-hit-area { fill: transparent; stroke: transparent; }
+.station-dot { pointer-events: none; }
+.schedule-icon svg { width: .75rem; height: .75rem; fill: #506c67; vertical-align: -.15em; }
+.scheduled-train { pointer-events: auto; cursor: pointer; fill: var(--network-color); }
+.scheduled-train-hit-area { fill: transparent; }
+.scheduled-train-face {
+  stroke: var(--train-outline, #fff);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.scheduled-train:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  --train-outline: #142720;
+}
+.metro { --network-color: var(--metro); }
+.regional { --network-color: var(--regional); }
+.intercity, .interstate { --network-color: #315c91; }
+.shared { --network-color: var(--shared); }
+.sydney-trains { --network-color: #a44c12; }
+.sydney-metro { --network-color: #006966; }
+.sydney-map { --regional: #8a325f; }
 .legend {
   position: absolute;
   top: .5rem;
@@ -92,11 +254,26 @@ footer { margin-top: auto; padding-top: 1.25rem; }
   font-size: .8rem;
   pointer-events: none;
 }
-.dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; margin-right: .35rem; }
+.dot {
+  display: inline-block;
+  width: .6rem;
+  height: .6rem;
+  border: 2px solid var(--network-color);
+  border-radius: 50%;
+  margin-right: .35rem;
+  background: #fff;
+}
 @media (max-width: 650px) {
   .app { display: flex; flex-direction: column; }
   .panel { padding: 1rem; }
   .map-area { order: -1; position: relative; height: 52dvh; min-height: 16rem; }
+  .map-area-with-timetable {
+    align-self: stretch;
+    height: auto;
+    min-height: 0;
+    grid-template-rows: minmax(16rem, 52dvh) auto;
+  }
+  .replay-timeline .replay-tick:nth-child(even) span { display: none; }
 }
 .back-link { display: inline-block; margin-bottom: 1rem; }
 
@@ -145,11 +322,3 @@ footer { margin-top: auto; padding-top: 1.25rem; }
 
 .landmark-label { fill: #655c68; }
 .greenspace-label { fill: #496851; }
-
-.sydney-trains { fill: #a44c12; }
-.sydney-map { --regional: #8a325f; }
-.sydney-metro { fill: #006966; }
-.intercity { fill: #315c91; }
-.dot.sydney-trains { background: #a44c12; }
-.dot.sydney-metro { background: #006966; }
-.dot.intercity { background: #315c91; }

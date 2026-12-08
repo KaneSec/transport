@@ -35,15 +35,17 @@
         <section id="details" aria-live="polite" hidden></section>
         <footer>Station data from <a href="https://opendata.transport.nsw.gov.au/developers/documentation">Transport for NSW</a></footer>
       </aside>
-      <section class="map-area" aria-label="Sydney train station map">
-        <div id="map"></div>
-        <ul class="legend" aria-label="Map legend">
-          <li><span class="dot sydney-trains"></span>Sydney Trains</li>
-          <li><span class="dot sydney-metro"></span>Sydney Metro</li>
-          <li><span class="dot intercity"></span>Intercity</li>
-          <li><span class="dot regional"></span>Regional</li>
-          <li><span class="dot shared"></span>Multiple networks</li>
-        </ul>
+      <section class="map-area map-area-with-timetable" aria-label="Sydney train station map">
+        <div class="timetable-map">
+          <div id="map"></div>
+          <ul class="legend" aria-label="Map legend">
+            <li><span class="dot sydney-trains"></span>Sydney Trains</li>
+            <li><span class="dot sydney-metro"></span>Sydney Metro</li>
+            <li><span class="dot intercity"></span>Intercity</li>
+            <li><span class="dot regional"></span>Regional</li>
+            <li><span class="dot shared"></span>Multiple networks</li>
+          </ul>
+        </div>
       </section>
     </main>
     <script type="module" src="./src/js/main.js"></script>

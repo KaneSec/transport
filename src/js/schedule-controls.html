@@ -1,0 +1,65 @@
+<section id="scheduled-trains" aria-label="Train timetable">
+  <div class="schedule-toolbar">
+    <div class="schedule-column schedule-switch">
+      <label class="schedule-toggle"><input id="schedule-enabled" type="checkbox" checked> Show trains</label>
+      <div class="schedule-notes">
+        <p class="schedule-legend"><span class="schedule-icon" hidden><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><use href="#scheduled-train-icon"></use></svg></span> Timetable estimates</p>
+        <div class="schedule-feedback">
+          <p class="replay-message" role="status"></p>
+          <p class="schedule-status" role="status"></p>
+        </div>
+      </div>
+    </div>
+    <div class="schedule-column">
+      <fieldset id="schedule-mode" disabled>
+        <legend>Mode</legend>
+        <label><input type="radio" name="schedule-mode" value="now" checked>Now</label>
+        <label><input type="radio" name="schedule-mode" value="replay">Replay</label>
+      </fieldset>
+    </div>
+  </div>
+  <fieldset id="replay-controls" disabled>
+    <legend>Replay controls</legend>
+    <div class="schedule-column replay-field">
+      <label class="schedule-caption" for="replay-date">Date</label>
+      <input id="replay-date" type="date" aria-describedby="schedule-weekday">
+      <p id="schedule-weekday"></p>
+    </div>
+    <div class="schedule-column replay-field">
+      <label class="schedule-caption" for="replay-time">Time</label>
+      <input id="replay-time" type="time" step="1">
+      <p class="schedule-count" role="status"></p>
+    </div>
+    <div class="schedule-column">
+      <button id="replay-play" type="button">Play</button>
+    </div>
+    <div class="schedule-column replay-speed">
+      <div class="schedule-caption replay-heading">
+        <label for="replay-speed">Speed</label> <output for="replay-speed">60×</output>
+      </div>
+      <input id="replay-speed" type="range" min="1" max="120" step="1" value="60">
+      <div class="replay-ticks" aria-hidden="true">
+        <span class="replay-tick" style="--tick-position: 0%"></span>
+        <span class="replay-tick" style="--tick-position: calc(100% * 59 / 119)"><span>60x</span></span>
+        <span class="replay-tick" style="--tick-position: 100%"></span>
+      </div>
+    </div>
+    <div class="schedule-column replay-timeline">
+      <input id="replay-timeline" type="range" min="0" max="86399" step="1" value="0" aria-label="Replay timeline">
+      <div class="replay-ticks" aria-hidden="true">
+        <span class="replay-tick" style="--tick-position: 0%"><span>00:00</span></span>
+        <span class="replay-tick" style="--tick-position: 25%"><span>06:00</span></span>
+        <span class="replay-tick" style="--tick-position: 50%"><span>12:00</span></span>
+        <span class="replay-tick" style="--tick-position: 75%"><span>18:00</span></span>
+        <span class="replay-tick" style="--tick-position: 100%"><span>24:00</span></span>
+      </div>
+    </div>
+  </fieldset>
+</section>
+<template id="scheduled-train-popup">
+  <div>
+    <h3 id="train-popup-title"></h3>
+    <p class="schedule-current-stop"></p>
+    <p class="schedule-next-stop"></p>
+  </div>
+</template>

@@ -231,3 +231,6 @@ __marimo__/
 
 # Local Transport for NSW GTFS archive
 /data_processing/data/sydney/*.zip
+
+# Local timetable exports
+/src/public/timetable/

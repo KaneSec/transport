@@ -10,7 +10,10 @@ export function mountRailMap({
   routeUrl,
   center,
   initialBounds,
+  initialViewOffset,
+  initialZoomOffset = 0,
   overviewNetworks,
+  installSchedule,
   greenspaces,
   stationKey = record => JSON.stringify([record.name, ...record.coordinates]),
   shortenStationName = name => name.replace(/ Railway Station$/i, ''),
@@ -31,7 +34,7 @@ export function mountRailMap({
   }).addTo(map)
   let basemap
   try {
-    basemap = addRailBasemap(map)
+    basemap = addRailBasemap(map, routeUrl)
   } catch (error) {
     console.warn('The rail basemap could not start.', error)
   }
@@ -54,6 +57,11 @@ export function mountRailMap({
   let highlightedRoute
   let routeIndex
   let overviewRoutes = new Map()
+
+  installSchedule?.(map, overlay, () => ({
+    network: networks.querySelector(':checked').value,
+    routeIds: highlightedRoute?.ids,
+  }))
 
   function updateRouteControls(message = highlightedRoute?.message ?? '') {
     trainLine.property('value', highlightedRoute?.id ?? '')
@@ -138,10 +146,14 @@ export function mountRailMap({
       .attr('y', station => station.origin.y)
       .text(station => station.name)
 
-    markers.selectAll('circle').data(layout.markers, station => station.id).join('circle')
+    markers.selectAll('g.station').data(layout.markers, station => station.id).join(enter => {
+      const marker = enter.append('g')
+      marker.append('circle').attr('class', 'station-hit-area').attr('r', 5)
+      marker.append('circle').attr('class', 'station-dot').attr('r', 5).attr('transform', 'scale(0.8)')
+      return marker
+    })
       .attr('class', station => `station ${networkClass(station)}`)
       .classed('selected', station => station.id === selectedId)
-      .attr('r', 5)
       .attr('transform', station => {
         const { x, y } = map.containerPointToLayerPoint(station.point)
         return `translate(${x},${y})`
@@ -285,6 +297,8 @@ export function mountRailMap({
         ? stations.filter(station => station.records.some(record => overviewNetworks.includes(record.network)))
         : stations
       map.fitBounds(initialBounds ?? overview.map(station => station.coordinates), { padding: [24, 24] })
+      if (initialZoomOffset) map.setZoom(map.getZoom() + initialZoomOffset, { animate: false })
+      if (initialViewOffset) map.panBy(initialViewOffset, { animate: false })
       search.disabled = false
       networks.disabled = false
       trainLine.property('disabled', false)

@@ -30,10 +30,23 @@ Place the GTFS archive at `data_processing/data/melbourne/gtfs.zip`. Open
 `data_processing/melbourne.ipynb` in VS Code, select a Python 3 kernel, and choose
 **Run All**. The notebook regenerates `train_stations.csv` and `train_routes.geojson` beside the ZIP.
 It reads The Overland from the Victorian interstate feed and the Sydney XPT from
-the Sydney exports. Run the Sydney notebook first if you need to regenerate those exports.
+the Transport for NSW data in the Sydney exports. Run the Sydney notebook first if
+you need to regenerate those exports.
 Use the **Select a train line** dropdown or select a route in a station’s
 details to highlight it on the map.
 Reload the dev page or rebuild the production site to see refreshed data.
+
+### Melbourne and Sydney timetable estimates
+
+Run the **Export local scheduled trains** cell in `data_processing/melbourne.ipynb`
+or `data_processing/sydney.ipynb` after loading the city's local GTFS ZIP.
+Each notebook writes browser assets to its own folder under
+`src/public/timetable/`. The archives and generated timetable assets are ignored
+by Git. Open the city with `npm run dev`. **Show trains** is on by default,
+and **Now** follows the city's local clock.
+**Replay** lets you choose a date and time from the export and play it back at
+1×–120×, with a default speed of 60×. The markers estimate train positions
+from the timetable.
 
 ## Add a city
 
