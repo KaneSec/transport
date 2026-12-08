@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sydney by Rail</title>
   </head>
-  <body>
+  <body class="sydney-map">
     <main class="app">
       <aside class="panel" aria-label="Station explorer">
         <header>
           <nav aria-label="Main navigation"><a class="back-link" href="../../">← Cities</a></nav>
           <h1>Sydney by Rail</h1>
-          <p>Sydney Trains, Metro and Intercity stations</p>
+          <p>Sydney Trains, Metro, Intercity and Regional stations</p>
         </header>
         <label for="search">Find a station</label>
         <input id="search" type="search" placeholder="e.g. Chatswood" disabled>
@@ -21,6 +21,7 @@
           <label><input type="radio" name="network" value="Sydney Trains">Sydney Trains</label>
           <label><input type="radio" name="network" value="Sydney Metro">Sydney Metro</label>
           <label><input type="radio" name="network" value="Intercity">Intercity</label>
+          <label><input type="radio" name="network" value="Regional">Regional</label>
         </fieldset>
         <p id="status" role="status">Loading stations…</p>
         <section id="line-picker">
@@ -40,6 +41,7 @@
           <li><span class="dot sydney-trains"></span>Sydney Trains</li>
           <li><span class="dot sydney-metro"></span>Sydney Metro</li>
           <li><span class="dot intercity"></span>Intercity</li>
+          <li><span class="dot regional"></span>Regional</li>
           <li><span class="dot shared"></span>Multiple networks</li>
         </ul>
       </section>

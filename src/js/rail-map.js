@@ -10,6 +10,7 @@ export function mountRailMap({
   routeUrl,
   center,
   initialBounds,
+  overviewNetworks,
   greenspaces,
   stationKey = record => JSON.stringify([record.name, ...record.coordinates]),
   shortenStationName = name => name.replace(/ Railway Station$/i, ''),
@@ -280,7 +281,10 @@ export function mountRailMap({
       ).sort((a, b) => a.name.localeCompare(b.name))
 
       if (!stations.length) throw new Error('The station CSV is empty.')
-      map.fitBounds(initialBounds ?? stations.map(station => station.coordinates), { padding: [24, 24] })
+      const overview = overviewNetworks
+        ? stations.filter(station => station.records.some(record => overviewNetworks.includes(record.network)))
+        : stations
+      map.fitBounds(initialBounds ?? overview.map(station => station.coordinates), { padding: [24, 24] })
       search.disabled = false
       networks.disabled = false
       trainLine.property('disabled', false)

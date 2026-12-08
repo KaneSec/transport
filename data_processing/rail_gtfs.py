@@ -9,14 +9,15 @@ def read_table(feed, filename):
         yield from csv.DictReader(source)
 
 
-def extract_rail_data(feed, feed_id, network_for_route):
+def extract_rail_data(feed, feed_id, network_for_route, route_display_name=None):
     routes = {}
     networks = {}
     for row in read_table(feed, "routes.txt"):
         network = network_for_route(row)
         if network and row["route_short_name"].strip().casefold() != "replacement bus":
             route_id = row["route_id"]
-            routes[route_id] = row["route_long_name"] or row["route_short_name"] or route_id
+            display_name = route_display_name(row) if route_display_name else None
+            routes[route_id] = display_name or row["route_long_name"] or row["route_short_name"] or route_id
             networks[route_id] = network
 
     trip_routes = {}

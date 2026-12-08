@@ -75,6 +75,7 @@ footer { margin-top: auto; padding-top: 1.25rem; }
 .station:hover, .station.selected { stroke: #142720; stroke-width: 3; }
 .metro { fill: var(--metro); background: var(--metro); }
 .regional { fill: var(--regional); background: var(--regional); }
+.interstate { fill: #315c91; background: #315c91; }
 .shared { fill: var(--shared); background: var(--shared); }
 .station { background: none; }
 .legend {
@@ -146,6 +147,7 @@ footer { margin-top: auto; padding-top: 1.25rem; }
 .greenspace-label { fill: #496851; }
 
 .sydney-trains { fill: #a44c12; }
+.sydney-map { --regional: #8a325f; }
 .sydney-metro { fill: #006966; }
 .intercity { fill: #315c91; }
 .dot.sydney-trains { background: #a44c12; }

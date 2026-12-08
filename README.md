@@ -20,8 +20,10 @@ To check the production build locally, run `npm run build` and `npm run preview`
 ## Refresh station data
 
 Place the GTFS archive at `data_processing/data/melbourne/gtfs.zip`. Open
-`data_processing/main.ipynb` in VS Code, select a Python 3 kernel, and choose
+`data_processing/melbourne.ipynb` in VS Code, select a Python 3 kernel, and choose
 **Run All**. The notebook regenerates `train_stations.csv` and `train_routes.geojson` beside the ZIP.
+It reads The Overland from the Victorian interstate feed and the Sydney XPT from
+the Sydney exports. Run the Sydney notebook first if you need to regenerate those exports.
 Use the **Select a train line** dropdown or select a route in a station’s
 details to highlight it on the map.
 Reload the dev page or rebuild the production site to see refreshed data.
@@ -41,5 +43,6 @@ for greenspace.
 Place `full_greater_sydney_gtfs_static_0.zip` in
 `data_processing/data/sydney/`. Open `data_processing/sydney.ipynb` in VS Code
 and run all cells with Python 3. The notebook exports the station CSV and route
-GeoJSON for Sydney Trains, Sydney Metro and Intercity services. Sydney station
-data comes from [Transport for NSW](https://opendata.transport.nsw.gov.au/developers/documentation).
+GeoJSON for Sydney Trains, Sydney Metro, Intercity and NSW TrainLink Regional
+services. Sydney station data comes from
+[Transport for NSW](https://opendata.transport.nsw.gov.au/developers/documentation).

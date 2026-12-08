@@ -6,6 +6,7 @@ mountRailMap({
   stationUrl,
   routeUrl,
   center: [-37.5, 145],
+  overviewNetworks: ['Metro', 'Regional'],
   // OpenStreetMap anchors for greenspace names unavailable in Shortbread.
   greenspaces: [
     { name: 'Royal Park', coordinates: [-37.78613, 144.94977] }, // way 112653660

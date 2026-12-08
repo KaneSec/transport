@@ -11,7 +11,7 @@
         <header>
           <nav aria-label="Main navigation"><a class="back-link" href="../../">← Cities</a></nav>
           <h1>Victoria by Rail</h1>
-          <p>Metro and regional train stations</p>
+          <p>Metro, regional and interstate train stations</p>
         </header>
         <label for="search">Find a station</label>
         <input id="search" type="search" placeholder="e.g. Footscray" disabled>
@@ -20,6 +20,7 @@
           <label><input type="radio" name="network" value="All" checked>All</label>
           <label><input type="radio" name="network" value="Metro">Metro</label>
           <label><input type="radio" name="network" value="Regional">Regional</label>
+          <label><input type="radio" name="network" value="Interstate">Interstate</label>
         </fieldset>
         <p id="status" role="status">Loading stations…</p>
         <section id="line-picker">
@@ -31,14 +32,15 @@
         </section>
         <ul id="results" aria-label="Station search results"></ul>
         <section id="details" aria-live="polite" hidden></section>
-        <footer>Station data from <a href="https://opendata.transport.vic.gov.au/dataset/gtfs-schedule">Transport Victoria</a></footer>
+        <footer>Station data from <a href="https://opendata.transport.vic.gov.au/dataset/gtfs-schedule">Transport Victoria</a> and <a href="https://opendata.transport.nsw.gov.au/developers/documentation">Transport for NSW</a></footer>
       </aside>
       <section class="map-area" aria-label="Victorian train station map">
         <div id="map"></div>
         <ul class="legend" aria-label="Map legend">
           <li><span class="dot metro"></span>Metro</li>
           <li><span class="dot regional"></span>Regional</li>
-          <li><span class="dot shared"></span>Both networks</li>
+          <li><span class="dot interstate"></span>Interstate</li>
+          <li><span class="dot shared"></span>Multiple networks</li>
         </ul>
       </section>
     </main>
