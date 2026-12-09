@@ -143,5 +143,5 @@ export function addReplayControls(panel, refresh, { dateAt, timeAt, formatClock,
     refresh(atEnd)
   })
 
-  return { initialize, pause, read, seek, showNow }
+  return { initialize, pause, read, seek, showNow, isPlaying: () => startTick !== null }
 }

@@ -10,6 +10,15 @@ export function addScheduledTrains(map, overlay, getFilters, { city, timeZone, s
   mapArea.insertAdjacentHTML('beforeend', scheduleControls)
   const controls = mapArea.querySelector('#scheduled-trains')
   const timetableClock = createReplayClock(timeZone)
+  const dateFormat = new Intl.DateTimeFormat('en-AU', {
+    timeZone, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',
+  })
+  const mapClock = document.createElement('time')
+  mapClock.className = 'map-clock'
+  const mapTime = mapClock.appendChild(document.createElement('span'))
+  mapTime.className = 'map-clock-time'
+  const mapDate = mapClock.appendChild(document.createElement('span'))
+  map.getContainer().after(mapClock)
   const stopTimeFormat = new Intl.DateTimeFormat('en-AU', { timeZone, timeStyle: 'short' })
   const toggle = controls.querySelector('#schedule-enabled')
   const modes = controls.querySelector('#schedule-mode')
@@ -169,14 +178,31 @@ export function addScheduledTrains(map, overlay, getFilters, { city, timeZone, s
     }))
   }
 
+  function displayMapClock(timestamp, mode) {
+    const dateTime = new Date(Math.floor(timestamp / 1000) * 1000).toISOString()
+    const dateText = `${dateFormat.format(timestamp)}${mode}`
+    if (mapClock.dateTime !== dateTime) {
+      mapClock.dateTime = dateTime
+      mapTime.textContent = timetableClock.timeAt(timestamp)
+    }
+    if (mapDate.textContent !== dateText) mapDate.textContent = dateText
+  }
+
+  function displayReplayClock(timestamp = replay.read()) {
+    displayMapClock(timestamp, replay.isPlaying() ? ' · Replay' : ' · Replay paused')
+  }
+
   function displayNow(timestamp = Date.now()) {
     if (inReplay()) return
     replay.showNow(timestamp)
+    displayMapClock(timestamp, '')
   }
 
   async function update(currentGeneration) {
-    const timestamp = inReplay() ? replay.read() : Date.now()
-    displayNow(timestamp)
+    const replaying = inReplay()
+    const timestamp = replaying ? replay.read() : Date.now()
+    if (replaying) displayReplayClock(timestamp)
+    else displayNow(timestamp)
     const filters = getFilters()
     barChart?.update(timestamp, filters, manifest, inReplay())
     const frame = JSON.stringify([timestamp, filters.network, filters.routeIds])
@@ -226,6 +252,7 @@ export function addScheduledTrains(map, overlay, getFilters, { city, timeZone, s
     clearInterval(timer)
     barChart?.reset()
     replay.pause()
+    if (inReplay()) displayReplayClock()
     clearFrame()
     setStatus(`Timetable unavailable. Run “Export local scheduled trains” in ${city}.ipynb, then turn this option off and on.`)
     console.warn(`Could not load the local ${city} timetable.`, error)
@@ -258,6 +285,7 @@ export function addScheduledTrains(map, overlay, getFilters, { city, timeZone, s
     clearInterval(timer)
     barChart?.reset()
     replay.pause()
+    if (inReplay()) displayReplayClock()
     clearFrame()
     modes.disabled = true
     replayPanel.disabled = true

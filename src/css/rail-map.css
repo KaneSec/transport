@@ -210,6 +210,31 @@ footer { margin-top: auto; padding-top: 1.25rem; }
   align-self: start;
 }
 .timetable-map { position: relative; min-height: 0; }
+.map-clock {
+  position: absolute;
+  inset-block-start: .5rem;
+  inset-inline-start: 3.25rem;
+  max-inline-size: calc(100% - 12.5rem);
+  z-index: 500;
+  display: grid;
+  justify-items: start;
+  gap: .15rem;
+  padding: .35rem .45rem;
+  border-radius: .5rem;
+  background: rgb(255 255 255 / 88%);
+  color: #182b2a;
+  box-shadow: 0 1px 6px #182b2a33;
+  font-size: .75rem;
+  line-height: 1.2;
+  pointer-events: none;
+}
+.map-clock-time {
+  color: var(--metro);
+  white-space: nowrap;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
 .map-controls-link { display: none; }
 #map { height: 100%; background: #f7f7f2; }
 .station-overlay { position: absolute; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
@@ -310,6 +335,9 @@ footer { margin-top: auto; padding-top: 1.25rem; }
   .replay-speed { grid-column: 1; }
   .replay-timeline { grid-column: 2 / -1; }
   .replay-timeline .replay-tick:nth-child(even) span { display: none; }
+}
+@media (max-width: 360px) {
+  .legend { padding-inline: .5rem; font-size: .75rem; }
 }
 .back-link { display: inline-block; margin-bottom: 1rem; }
 
